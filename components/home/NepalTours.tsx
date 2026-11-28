@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Clock, Landmark, MessageCircle, Compass } from "lucide-react";
 import { Tour } from "@/types";
@@ -56,12 +57,15 @@ export function NepalTours({ tours }: NepalToursProps) {
             const cardWhatsAppUrl = `https://wa.me/${siteConfig.contact.whatsappFull}?text=${encodedWaMessage}`;
 
             return (
-              <div
+              <article
                 key={tour.id}
                 className="group flex flex-col rounded-2xl bg-white shadow-sm ring-1 ring-stone-200/90 overflow-hidden transition-all duration-300 hover:shadow-lg hover:ring-emerald-700/30 hover:-translate-y-1"
               >
                 {/* Image */}
-                <div className="relative h-48 w-full overflow-hidden bg-stone-200">
+                <Link
+                  href={`/tours/${tour.slug}`}
+                  className="block relative h-48 w-full overflow-hidden bg-stone-200"
+                >
                   <Image
                     src={tour.heroImage}
                     alt={`${tour.title} - ${tour.location}`}
@@ -83,12 +87,14 @@ export function NepalTours({ tours }: NepalToursProps) {
                   <div className="absolute bottom-2.5 left-3 text-[11px] font-semibold text-stone-200">
                     {tour.location}
                   </div>
-                </div>
+                </Link>
 
                 {/* Content */}
                 <div className="flex flex-col flex-1 p-5">
                   <h3 className="text-base font-bold text-stone-900 group-hover:text-emerald-800 transition-colors line-clamp-1">
-                    {tour.title}
+                    <Link href={`/tours/${tour.slug}`} className="hover:underline">
+                      {tour.title}
+                    </Link>
                   </h3>
 
                   <p className="text-xs text-stone-600 mt-2 line-clamp-3 leading-relaxed flex-1">
@@ -125,7 +131,7 @@ export function NepalTours({ tours }: NepalToursProps) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

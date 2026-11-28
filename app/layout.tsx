@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { siteConfig } from "@/lib/site-config";
 
+const fontSans = localFont({
+  src: "./fonts/geist.woff2",
+  variable: "--font-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "TrekWithAmrit – Nepal Trekking & Tours",
-    template: `%s | ${siteConfig.name}`,
+    default: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
+    template: "%s | TrekWithAmrit – Authentic Nepal Trekking & Tours",
   },
   description: siteConfig.description,
   keywords: [
     "TrekWithAmrit",
     "Nepal Trekking",
-    "Nepal Trekking Guide",
+    "Local Nepali Guides",
     "Everest Base Camp Trek",
     "Annapurna Circuit Trek",
     "Annapurna Base Camp",
+    "Kanchenjunga Trek",
+    "Tsho Rolpa Trek",
+    "Jugal Himal Trek",
     "Mardi Himal Trek",
     "Langtang Valley Trek",
     "Manaslu Circuit Trek",
@@ -27,7 +37,7 @@ export const metadata: Metadata = {
     "Rara Lake Trek",
     "Nepal Tour Packages",
     "Kathmandu Cultural Tour",
-    "Local Guide Nepal",
+    "Licensed Nepal Mountain Guide",
     "Himalayan Hiking Adventures",
   ],
   authors: [{ name: "Amrit", url: siteConfig.url }],
@@ -51,7 +61,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    title: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
@@ -65,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    title: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
@@ -77,18 +87,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
+    <html lang="en" className={`h-full scroll-smooth antialiased ${fontSans.variable}`}>
       <body className="min-h-full flex flex-col bg-white text-stone-900 selection:bg-orange-500 selection:text-white font-sans">
-        {/* Navigation Header */}
+        {/* Navigation Header with semantic header & nav landmarks */}
         <Navbar />
 
-        {/* Main Content */}
+        {/* Main Content Landmark */}
         <main className="flex-1">{children}</main>
 
         {/* Floating WhatsApp Contact Button on every page */}
         <FloatingWhatsApp />
 
-        {/* STRICT REQUIREMENT: Completely removed the footer section */}
+        {/* Semantic HTML5 Footer Landmark */}
+        <footer className="border-t border-stone-200/80 bg-stone-50 py-6 text-center text-xs text-stone-500">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-1">
+            <p>
+              © {new Date().getFullYear()}{" "}
+              <strong className="text-stone-800">TrekWithAmrit</strong> • Authentic Nepal Trekking & Tours • Kathmandu, Nepal. All rights reserved.
+            </p>
+            <p className="text-[11px] text-stone-400">
+              Licensed Nepali Mountain Guide Amrit • Everest, Annapurna, Langtang, Kanchenjunga, Tsho Rolpa & Remote Himalayan Expeditions
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );

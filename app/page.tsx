@@ -8,11 +8,12 @@ import { PopularDestinations } from "@/components/home/PopularDestinations";
 import { NepalTours } from "@/components/home/NepalTours";
 import { AboutSection } from "@/components/home/AboutSection";
 import { InquirySection } from "@/components/home/InquirySection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "TrekWithAmrit – Nepal Trekking & Tours",
+    absolute: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
   },
   description:
     "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    title: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
     url: siteConfig.url,
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    title: "TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
     images: [siteConfig.ogImage],
@@ -75,26 +76,33 @@ export default async function HomePage() {
 
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": ["Organization", "TravelAgency"],
+    "@type": ["TravelAgency", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
+    name: "TrekWithAmrit",
+    legalName: "TrekWithAmrit Adventure Travel",
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/hero/hero-himalayas-sunburst.jpg`,
     image: siteConfig.ogImage,
     description:
-      "Local Nepal trekking specialist offering personalized Himalayan expeditions, Everest Base Camp treks, Annapurna tours, and authentic Nepali hospitality.",
+      "Premier Nepal trekking and adventure travel operator led by native local guide Amrit. Tailored expeditions across Everest, Annapurna, Langtang, Kanchenjunga, and remote Himalayan circuits.",
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
+    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kathmandu",
       addressRegion: "Bagmati Province",
       addressCountry: "NP",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 27.7172,
+      longitude: 85.324,
+    },
     founder: {
       "@type": "Person",
-      name: siteConfig.guide.name,
-      jobTitle: siteConfig.guide.role,
+      name: "Amrit",
+      jobTitle: "Founder & Lead Himalayan Trekking Guide",
     },
     areaServed: {
       "@type": "Country",
@@ -111,13 +119,8 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Official WebSite and Organization Structured Data (JSON-LD) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([websiteSchema, organizationSchema]),
-        }}
-      />
+      {/* Official WebSite, TravelAgency & LocalBusiness Structured Data (JSON-LD) */}
+      <JsonLd data={[websiteSchema, organizationSchema]} />
 
       {/* 1. Large Himalayan Hero Section */}
       <Hero />
@@ -137,7 +140,7 @@ export default async function HomePage() {
       {/* 6. About TrekWithAmrit */}
       <AboutSection />
 
-      {/* 7. Contact and Trip Inquiry Section (Form ends here, NO footer) */}
+      {/* 7. Contact and Trip Inquiry Section */}
       <InquirySection />
     </div>
   );

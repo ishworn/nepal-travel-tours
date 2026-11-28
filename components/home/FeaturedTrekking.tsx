@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Clock, Mountain, MessageCircle, Compass, Eye } from "lucide-react";
 import { Tour } from "@/types";
@@ -74,12 +75,15 @@ export function FeaturedTrekking({ tours }: FeaturedTrekkingProps) {
             const cardWhatsAppUrl = `https://wa.me/${siteConfig.contact.whatsappFull}?text=${encodedWaMessage}`;
 
             return (
-              <div
+              <article
                 key={tour.id}
                 className="group flex flex-col rounded-3xl bg-white shadow-sm ring-1 ring-stone-200 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:ring-emerald-700/40 hover:-translate-y-1.5"
               >
                 {/* Large Photograph Container */}
-                <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-stone-100">
+                <Link
+                  href={`/tours/${tour.slug}`}
+                  className="block relative h-56 sm:h-60 w-full overflow-hidden bg-stone-100"
+                >
                   <Image
                     src={tour.heroImage}
                     alt={`${tour.title} - ${tour.location}`}
@@ -114,13 +118,15 @@ export function FeaturedTrekking({ tours }: FeaturedTrekkingProps) {
                       <span>Max: {tour.maxAltitude}</span>
                     </div>
                   )}
-                </div>
+                </Link>
 
                 {/* Card Content */}
                 <div className="flex flex-col flex-1 p-5 sm:p-6">
                   {/* Trek Title */}
                   <h3 className="text-lg font-extrabold text-stone-900 group-hover:text-emerald-800 transition-colors line-clamp-2 min-h-[3.25rem]">
-                    {tour.title}
+                    <Link href={`/tours/${tour.slug}`} className="hover:underline">
+                      {tour.title}
+                    </Link>
                   </h3>
 
                   {/* Short Description */}
@@ -169,7 +175,7 @@ export function FeaturedTrekking({ tours }: FeaturedTrekkingProps) {
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

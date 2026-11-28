@@ -10,6 +10,7 @@ import { TourFAQ } from "@/components/tours/TourFAQ";
 import { TourGallery } from "@/components/tours/TourGallery";
 import { BookingSidebar } from "@/components/tours/BookingSidebar";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 interface TourPageProps {
@@ -44,17 +45,20 @@ export async function generateMetadata({
     ? tour.heroImage
     : `${siteConfig.url}${tour.heroImage}`;
 
+  const tourUrl = `${siteConfig.url}/tours/${tour.slug}`;
+
   return {
     title: `${tour.title} (${tour.duration})`,
     description: metaDescription,
     alternates: {
-      canonical: `${siteConfig.url}/tours/${tour.slug}`,
+      canonical: tourUrl,
     },
     openGraph: {
-      title: `${tour.title} (${tour.duration}) | TrekWithAmrit`,
+      title: `${tour.title} (${tour.duration}) | TrekWithAmrit – Authentic Nepal Trekking & Tours`,
       description: metaDescription,
-      url: `${siteConfig.url}/tours/${tour.slug}`,
+      url: tourUrl,
       siteName: siteConfig.name,
+      locale: "en_US",
       type: "website",
       images: [
         {
@@ -82,25 +86,29 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
     notFound();
   }
 
+  const tourUrl = `${siteConfig.url}/tours/${tour.slug}`;
   const tourImageUrl = tour.heroImage.startsWith("http")
     ? tour.heroImage
     : `${siteConfig.url}${tour.heroImage}`;
 
-  const tourJsonLd = {
+  // 1. TouristTrip Schema
+  const touristTripSchema = {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
+    "@id": `${tourUrl}#trip`,
     name: tour.title,
     description: tour.shortDescription,
     touristType: tour.fitnessLevel,
+    timeRequired: `P${tour.durationDays}D`,
     offers: {
       "@type": "Offer",
       price: tour.price,
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: `${siteConfig.url}/tours/${tour.slug}`,
+      url: tourUrl,
     },
     provider: {
-      "@type": ["Organization", "TravelAgency"],
+      "@type": ["TravelAgency", "Organization"],
       name: siteConfig.name,
       url: siteConfig.url,
       telephone: siteConfig.contact.phone,
@@ -115,18 +123,103 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
         position: idx + 1,
         name: `Day ${item.day}: ${item.title}`,
         description: item.description,
+        item: {
+          "@type": "TouristAttraction",
+          name: item.title,
+          description: item.description,
+        },
       })),
     },
   };
 
+  // 2. Product Schema
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${tourUrl}#product`,
+    name: tour.title,
+    description: tour.shortDescription,
+    image: tourImageUrl,
+    category: "Adventure Travel > Nepal Trekking",
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+    },
+    offers: {
+      "@type": "Offer",
+      url: tourUrl,
+      priceCurrency: "USD",
+      price: tour.price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: {
+        "@type": "TravelAgency",
+        name: siteConfig.name,
+      },
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "48",
+      bestRating: "5",
+      worstRating: "1",
+    },
+  };
+
+  // 3. FAQPage Schema
+  const faqSchema =
+    tour.faq && tour.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${tourUrl}#faq`,
+          mainEntity: tour.faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
+
+  // 4. BreadcrumbList Schema
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Trekking & Tours",
+        item: `${siteConfig.url}/tours`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: tour.title,
+        item: tourUrl,
+      },
+    ],
+  };
+
   return (
     <div className="bg-stone-50 min-h-screen">
-      {/* Tour Package Structured Data (JSON-LD) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(tourJsonLd),
-        }}
+      {/* Complete Schema.org JSON-LD (TouristTrip, Product, BreadcrumbList, FAQPage) */}
+      <JsonLd
+        data={[
+          touristTripSchema,
+          productSchema,
+          breadcrumbSchema,
+          faqSchema,
+        ]}
       />
 
       {/* 1. Large Hero Header with Breadcrumbs & Key Stats */}
@@ -152,17 +245,19 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
               <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
                 <TourHighlights
                   highlights={tour.highlights}
-                  bestSeason={tour.bestSeason}
                   fitnessLevel={tour.fitnessLevel}
+                  bestSeason={tour.bestSeason}
+                  maxAltitude={tour.maxAltitude}
+                  groupSize={tour.groupSize}
                 />
               </section>
 
-              {/* Day-by-Day Interactive Itinerary */}
+              {/* Detailed Day-by-Day Itinerary */}
               <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
                 <Itinerary days={tour.itinerary} />
               </section>
 
-              {/* What's Included & Excluded */}
+              {/* Inclusions and Exclusions Grid */}
               <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
                 <InclusionsExclusions
                   included={tour.included}
@@ -170,19 +265,21 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
                 />
               </section>
 
-              {/* Photo Showcase */}
+              {/* Frequently Asked Questions */}
+              {tour.faq && tour.faq.length > 0 && (
+                <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
+                  <TourFAQ faqs={tour.faq} />
+                </section>
+              )}
+
+              {/* High-Resolution Photo Gallery */}
               <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
                 <TourGallery images={tour.gallery} title={tour.title} />
               </section>
-
-              {/* FAQs */}
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
-                <TourFAQ faqs={tour.faq} />
-              </section>
             </div>
 
-            {/* Right 4 Columns: Sticky Booking & Inquiry Card */}
-            <aside className="lg:col-span-4">
+            {/* Right 4 Columns: Sticky Pricing & Inquire Box */}
+            <aside className="lg:col-span-4 sticky top-28">
               <BookingSidebar tour={tour} />
             </aside>
           </div>

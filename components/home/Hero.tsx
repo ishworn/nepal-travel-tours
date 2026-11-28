@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { Mountain, Compass, MapPin } from "lucide-react";
 
@@ -53,22 +54,30 @@ export function Hero() {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
           {/* Button 1: Explore Trekking */}
-          <button
-            onClick={() => scrollTo("trekking")}
+          <Link
+            href="/#trekking"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("trekking");
+            }}
             className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-600 px-8 py-4 text-base sm:text-lg font-bold text-white shadow-xl shadow-emerald-950/50 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <Mountain className="mr-2.5 h-5 w-5" />
             Explore Trekking
-          </button>
+          </Link>
 
           {/* Button 2: Plan Your Trip */}
-          <button
-            onClick={() => scrollTo("contact")}
+          <Link
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("contact");
+            }}
             className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-orange-600 hover:bg-orange-500 px-8 py-4 text-base sm:text-lg font-bold text-white shadow-xl shadow-orange-600/40 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <Compass className="mr-2.5 h-5 w-5" />
             Plan Your Trip
-          </button>
+          </Link>
         </div>
 
         {/* Quick Highlights Bar */}
