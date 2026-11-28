@@ -62,15 +62,15 @@ export function AboutSection() {
 
             {/* Prescribed Exact Content */}
             <div className="mt-6 space-y-4 text-base sm:text-lg text-stone-700 leading-relaxed font-normal">
-              <p>
-                At <strong>TrekWithAmrit</strong>, we believe that travelling is more than visiting destinations. It is about experiencing nature, discovering local cultures, meeting people, and creating unforgettable memories.
-              </p>
-              <p>
-                We offer trekking adventures and cultural tours across Nepal, helping travellers explore the Himalayas and experience the natural beauty and traditions of our country.
-              </p>
-              <p>
-                Whether you dream of trekking to Everest Base Camp, exploring the Annapurna region, or discovering Nepal&apos;s cultural heritage, we are here to help you plan your journey.
-              </p>
+              <p>Discover the Himalayas with Trekking with Amrit
+Your Journey, Our Mountains, Unforgettable Memories.
+Welcome to Trekking with Amrit, your gateway to discovering the breathtaking beauty of the Himalayas and the authentic culture of Nepal.
+Experience the magic of Nepal through spectacular mountain views, peaceful valleys, traditional villages, ancient monasteries, beautiful lakes, and unforgettable Himalayan trails.
+Led by Amrit Poudel, a passionate local trekking guide with years of trekking experience, we offer personalized trekking experiences, local knowledge, friendly hospitality, and memorable adventures.
+From the legendary Everest Base Camp and the stunning Annapurna region to the remote wilderness of Manaslu, the beautiful Langtang Valley, Mardi Himal, Upper Mustang, and beyond, we help you discover the very best of Nepal.
+Why Choose Trekking with Amrit?
+Local Expertise: Explore Nepal with a passionate local guide.
+Personalized Adventures: Treks designed around your interests,</p>
             </div>
 
             {/* Key Pillars */}

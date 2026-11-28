@@ -17,7 +17,7 @@ export function Hero() {
       {/* Background Image with optimized loading */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero/hero-himalayas-sunburst.jpg"
+          src="/images/destinations/hERO IMAGE .jpg"
           alt="Majestic Himalayan snow trail expedition in Nepal with TrekWithAmrit"
           fill
           priority
@@ -77,10 +77,7 @@ export function Hero() {
             <span className="text-xl sm:text-2xl font-black text-white">Nepal Only</span>
             <span className="text-xs sm:text-sm text-stone-300">100% Local Expertise</span>
           </div>
-          <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-2xl font-black text-white">Direct Guide</span>
-            <span className="text-xs sm:text-sm text-stone-300">No Middlemen Markup</span>
-          </div>
+         
           <div className="flex flex-col items-center">
             <span className="text-xl sm:text-2xl font-black text-white">Tailored Trails</span>
             <span className="text-xs sm:text-sm text-stone-300">Flexible Itineraries</span>
