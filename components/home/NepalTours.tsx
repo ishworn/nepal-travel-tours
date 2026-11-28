@@ -102,16 +102,28 @@ export function NepalTours({ tours }: NepalToursProps) {
                   </p>
 
                   {/* Action Buttons */}
+                  <div className="mt-4 pt-3.5 border-t border-stone-100 flex items-center justify-between">
+                                      <div>
+                                        <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Price</span>
+                                        <span className="text-sm font-black text-emerald-900">
+                                          {tour.priceDisplay || "Contact for Price"}
+                                        </span>
+                                      </div>
+                  
+                                      {/* Quick WhatsApp Inquiry Icon */}
+                                      <a
+                                        href={cardWhatsAppUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-xs font-bold text-[#25D366] hover:text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg transition-colors"
+                                        title="Quick inquiry on WhatsApp"
+                                      >
+                                        <MessageCircle className="h-4 w-4" />
+                                        <span>WhatsApp</span>
+                                      </a>
+                                    </div>
                   <div className="mt-4 pt-3.5 border-t border-stone-100 flex items-center justify-between gap-2">
-                    <a
-                      href={cardWhatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#25D366] hover:text-emerald-800 transition-colors py-1.5"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      <span>WhatsApp</span>
-                    </a>
+                   
 
                     <div className="flex items-center gap-2">
                       <button

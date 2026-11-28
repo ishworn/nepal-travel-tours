@@ -108,11 +108,19 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
       url: tourUrl,
     },
     provider: {
-      "@type": ["TravelAgency", "Organization"],
+      "@type": ["TravelAgency", "LocalBusiness"],
       name: siteConfig.name,
       url: siteConfig.url,
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Thamel Marg, Ward 26",
+        addressLocality: "Kathmandu",
+        addressRegion: "Bagmati Province",
+        postalCode: "44600",
+        addressCountry: "NP",
+      },
     },
     image: tourImageUrl,
     itinerary: {
@@ -153,8 +161,18 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: {
-        "@type": "TravelAgency",
+        "@type": ["TravelAgency", "LocalBusiness"],
         name: siteConfig.name,
+        url: siteConfig.url,
+        telephone: siteConfig.contact.phone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Thamel Marg, Ward 26",
+          addressLocality: "Kathmandu",
+          addressRegion: "Bagmati Province",
+          postalCode: "44600",
+          addressCountry: "NP",
+        },
       },
     },
     aggregateRating: {

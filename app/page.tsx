@@ -88,10 +88,30 @@ export default async function HomePage() {
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
     priceRange: "$$",
+    currenciesAccepted: "USD, EUR, GBP, AUD, CAD, NPR",
+    paymentAccepted: "Cash, Credit Card, Bank Transfer, Wire Transfer",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "06:00",
+        closes: "22:00",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Thamel Marg, Ward 26",
       addressLocality: "Kathmandu",
       addressRegion: "Bagmati Province",
+      postalCode: "44600",
       addressCountry: "NP",
     },
     geo: {
