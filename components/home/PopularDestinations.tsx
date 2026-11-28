@@ -32,7 +32,7 @@ export function PopularDestinations({ destinations }: PopularDestinationsProps) 
         {/* 6 Image-based Destination Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {destinations.map((dest) => (
-            <div
+            <article
               key={dest.id}
               className="group relative flex flex-col rounded-3xl overflow-hidden bg-stone-800/80 ring-1 ring-white/10 shadow-xl transition-all duration-300 hover:shadow-2xl hover:ring-emerald-500/50 hover:-translate-y-1.5"
             >
@@ -91,7 +91,7 @@ export function PopularDestinations({ destinations }: PopularDestinationsProps) 
                   </div>
                 )}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

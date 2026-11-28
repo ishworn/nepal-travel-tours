@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { getTours } from "@/services/tour-service";
 import { ToursClient } from "./ToursClient";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/tours`,
   },
   openGraph: {
-    title: "Trekking & Tours in Nepal | TrekWithAmrit",
+    title: "Trekking & Tours in Nepal | TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Browse hand-crafted Nepal trekking packages and cultural tours. From Everest Base Camp to tranquil Rara Lake with local guide Amrit.",
     url: `${siteConfig.url}/tours`,
@@ -41,8 +42,28 @@ export const metadata: Metadata = {
 export default async function ToursPage() {
   const allTours = await getTours();
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Trekking & Tours",
+        item: `${siteConfig.url}/tours`,
+      },
+    ],
+  };
+
   return (
     <div className="pt-24 sm:pt-28 pb-20 bg-stone-50 min-h-screen">
+      <JsonLd data={breadcrumbSchema} />
       {/* Page Header */}
       <div className="bg-stone-900 text-white py-14 sm:py-20 mb-10 relative overflow-hidden">
         <div

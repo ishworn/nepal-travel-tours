@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Compass, HeartHandshake, Smile, CalendarCheck, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/about`,
   },
   openGraph: {
-    title: "About Us | TrekWithAmrit",
+    title: "About Us | TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Meet local guide Amrit and discover TrekWithAmrit. Authentic, personalized, and safe Himalayan trekking expeditions and cultural tours in Nepal.",
     url: `${siteConfig.url}/about`,
@@ -67,8 +68,28 @@ export default function AboutPage() {
     siteConfig.contact.defaultWhatsAppMessage
   )}`;
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About Us",
+        item: `${siteConfig.url}/about`,
+      },
+    ],
+  };
+
   return (
     <div className="pt-24 sm:pt-28 pb-20 bg-stone-50 min-h-screen">
+      <JsonLd data={breadcrumbSchema} />
       {/* Hero Header */}
       <div className="bg-stone-900 text-white py-16 sm:py-24 mb-16 relative overflow-hidden">
         <div

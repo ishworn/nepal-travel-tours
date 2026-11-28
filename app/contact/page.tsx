@@ -6,6 +6,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
-    title: "Contact & Trip Inquiry | TrekWithAmrit",
+    title: "Contact & Trip Inquiry | TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Plan your custom Nepal trek with guide Amrit. Get personalized routes, gear advice, and quick inquiry replies via email or direct WhatsApp.",
     url: `${siteConfig.url}/contact`,
@@ -47,8 +48,28 @@ export default function ContactPage() {
     siteConfig.contact.defaultWhatsAppMessage
   )}`;
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Contact",
+        item: `${siteConfig.url}/contact`,
+      },
+    ],
+  };
+
   return (
     <div className="pt-24 sm:pt-28 pb-20 bg-stone-50 min-h-screen">
+      <JsonLd data={breadcrumbSchema} />
       {/* Header Banner */}
       <div className="bg-stone-900 text-white py-14 sm:py-20 mb-12 relative overflow-hidden">
         <div

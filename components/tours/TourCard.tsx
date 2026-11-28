@@ -13,9 +13,12 @@ interface TourCardProps {
 
 export function TourCard({ tour, priority = false }: TourCardProps) {
   return (
-    <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-stone-300 transition-all duration-300 transform hover:-translate-y-1">
+    <article className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl hover:border-stone-300 transition-all duration-300 transform hover:-translate-y-1">
       {/* Tour Image with Badge Overlays */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+      <Link
+        href={`/tours/${tour.slug}`}
+        className="block relative aspect-[16/10] w-full overflow-hidden bg-stone-100"
+      >
         <Image
           src={tour.heroImage}
           alt={`${tour.title} - ${tour.location}`}
@@ -50,7 +53,7 @@ export function TourCard({ tour, priority = false }: TourCardProps) {
             <span>{tour.duration}</span>
           </div>
         </div>
-      </div>
+      </Link>
 
       {/* Card Body */}
       <div className="flex flex-col flex-1 p-5 sm:p-6">
@@ -108,6 +111,6 @@ export function TourCard({ tour, priority = false }: TourCardProps) {
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

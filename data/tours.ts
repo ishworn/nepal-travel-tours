@@ -87,7 +87,7 @@ export const tours: Tour[] = [
   {
     id: "trek-abc-7",
     slug: "annapurna-base-camp-trek",
-    title: "Annapurna Base Camp Trek – 7 Days",
+    title: "Annapurna Base Camp Trek  7 Days",
     subtitle: "A classic journey into the natural amphitheater of giant Himalayan peaks",
     location: "Annapurna Conservation Area, Gandaki",
     region: "annapurna-region",

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { getGalleryItems } from "@/services/tour-service";
 import { GalleryClient } from "./GalleryClient";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/gallery`,
   },
   openGraph: {
-    title: "Nepal Photo Gallery | TrekWithAmrit",
+    title: "Nepal Photo Gallery | TrekWithAmrit – Authentic Nepal Trekking & Tours",
     description:
       "Explore photography of Nepal's Himalayan peaks, sacred high-altitude lakes, ancient monasteries, and trekking trails captured with guide Amrit.",
     url: `${siteConfig.url}/gallery`,
@@ -41,8 +42,28 @@ export const metadata: Metadata = {
 export default async function GalleryPage() {
   const items = await getGalleryItems();
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Photo Gallery",
+        item: `${siteConfig.url}/gallery`,
+      },
+    ],
+  };
+
   return (
     <div className="pt-24 sm:pt-28 pb-20 bg-stone-50 min-h-screen">
+      <JsonLd data={breadcrumbSchema} />
       {/* Header Banner */}
       <div className="bg-stone-900 text-white py-14 sm:py-20 mb-10 relative overflow-hidden">
         <div
