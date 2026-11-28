@@ -18,7 +18,7 @@ export function Logo({ className = "", lightOnly = false }: LogoProps) {
       {/* Brand Icon Image */}
       <div className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-stone-900 shadow-md ring-1 ring-white/20 transition-all duration-300 group-hover:shadow-emerald-900/30">
         <Image
-          src="/images/destinations/Icon.jpg"
+          src="/images/destinations/Icon2.jpg"
           alt="TrekWithAmrit Logo"
           width={44}
           height={44}
