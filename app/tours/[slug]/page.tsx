@@ -247,8 +247,6 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
                   highlights={tour.highlights}
                   fitnessLevel={tour.fitnessLevel}
                   bestSeason={tour.bestSeason}
-                  maxAltitude={tour.maxAltitude}
-                  groupSize={tour.groupSize}
                 />
               </section>
 
