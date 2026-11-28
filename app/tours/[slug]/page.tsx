@@ -10,6 +10,7 @@ import { TourFAQ } from "@/components/tours/TourFAQ";
 import { TourGallery } from "@/components/tours/TourGallery";
 import { BookingSidebar } from "@/components/tours/BookingSidebar";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site-config";
 
 interface TourPageProps {
   params: Promise<{ slug: string }>;
@@ -34,13 +35,41 @@ export async function generateMetadata({
     };
   }
 
+  const metaDescription =
+    tour.shortDescription.length > 150
+      ? `${tour.shortDescription.slice(0, 147)}...`
+      : tour.shortDescription;
+
+  const tourImageUrl = tour.heroImage.startsWith("http")
+    ? tour.heroImage
+    : `${siteConfig.url}${tour.heroImage}`;
+
   return {
     title: `${tour.title} (${tour.duration})`,
-    description: tour.shortDescription,
+    description: metaDescription,
+    alternates: {
+      canonical: `${siteConfig.url}/tours/${tour.slug}`,
+    },
     openGraph: {
-      title: `${tour.title} | TrekWithAmrit`,
-      description: tour.shortDescription,
-      images: [{ url: tour.heroImage }],
+      title: `${tour.title} (${tour.duration}) | TrekWithAmrit`,
+      description: metaDescription,
+      url: `${siteConfig.url}/tours/${tour.slug}`,
+      siteName: siteConfig.name,
+      type: "website",
+      images: [
+        {
+          url: tourImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${tour.title} - ${tour.location}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${tour.title} (${tour.duration}) | TrekWithAmrit`,
+      description: metaDescription,
+      images: [tourImageUrl],
     },
   };
 }
@@ -53,8 +82,53 @@ export default async function TourDetailsPage({ params }: TourPageProps) {
     notFound();
   }
 
+  const tourImageUrl = tour.heroImage.startsWith("http")
+    ? tour.heroImage
+    : `${siteConfig.url}${tour.heroImage}`;
+
+  const tourJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: tour.title,
+    description: tour.shortDescription,
+    touristType: tour.fitnessLevel,
+    offers: {
+      "@type": "Offer",
+      price: tour.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${siteConfig.url}/tours/${tour.slug}`,
+    },
+    provider: {
+      "@type": ["Organization", "TravelAgency"],
+      name: siteConfig.name,
+      url: siteConfig.url,
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+    },
+    image: tourImageUrl,
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: tour.itinerary.length,
+      itemListElement: tour.itinerary.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: `Day ${item.day}: ${item.title}`,
+        description: item.description,
+      })),
+    },
+  };
+
   return (
     <div className="bg-stone-50 min-h-screen">
+      {/* Tour Package Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(tourJsonLd),
+        }}
+      />
+
       {/* 1. Large Hero Header with Breadcrumbs & Key Stats */}
       <TourHero tour={tour} />
 

@@ -3,11 +3,39 @@ import { Metadata } from "next";
 import { getTours } from "@/services/tour-service";
 import { ToursClient } from "./ToursClient";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Trekking & Tours in Nepal | TrekWithAmrit",
+  title: "Trekking & Tours in Nepal",
   description:
-    "Explore our complete catalog of authentic Himalayan treks, cultural heritage tours, and wildlife safaris in Nepal with local guide Amrit.",
+    "Browse hand-crafted Nepal trekking packages and cultural tours. From Everest Base Camp to tranquil Rara Lake with local guide Amrit.",
+  alternates: {
+    canonical: `${siteConfig.url}/tours`,
+  },
+  openGraph: {
+    title: "Trekking & Tours in Nepal | TrekWithAmrit",
+    description:
+      "Browse hand-crafted Nepal trekking packages and cultural tours. From Everest Base Camp to tranquil Rara Lake with local guide Amrit.",
+    url: `${siteConfig.url}/tours`,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: `${siteConfig.url}/images/destinations/everest.jpeg`,
+        width: 1200,
+        height: 630,
+        alt: "Nepal Trekking Packages & Cultural Tours with TrekWithAmrit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Trekking & Tours in Nepal | TrekWithAmrit",
+    description:
+      "Browse hand-crafted Nepal trekking packages and cultural tours. From Everest Base Camp to tranquil Rara Lake with local guide Amrit.",
+    images: [`${siteConfig.url}/images/destinations/everest.jpeg`],
+  },
 };
 
 export default async function ToursPage() {
@@ -30,7 +58,7 @@ export default async function ToursPage() {
             Nepal Expeditions &amp; Treks
           </span>
           <h1 className="mt-4 text-3xl sm:text-5xl font-black tracking-tight">
-            Discover Your Next Adventure
+            Nepal Trekking Packages &amp; Cultural Tours
           </h1>
           <p className="mt-3 text-stone-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             Browse our hand-crafted selection of Nepal trekking routes and tours.

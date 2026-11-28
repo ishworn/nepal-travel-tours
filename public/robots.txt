@@ -1,0 +1,6 @@
+# Robots.txt for TrekWithAmrit
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://trekwithamrit.com/sitemap.xml

@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { getTours, getDestinations } from "@/services/tour-service";
 import { Hero } from "@/components/home/Hero";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
@@ -7,6 +8,42 @@ import { PopularDestinations } from "@/components/home/PopularDestinations";
 import { NepalTours } from "@/components/home/NepalTours";
 import { AboutSection } from "@/components/home/AboutSection";
 import { InquirySection } from "@/components/home/InquirySection";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "TrekWithAmrit – Nepal Trekking & Tours",
+  },
+  description:
+    "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
+  alternates: {
+    canonical: siteConfig.url,
+  },
+  openGraph: {
+    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    description:
+      "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "TrekWithAmrit - Authentic Nepal Trekking and Cultural Tours",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TrekWithAmrit – Nepal Trekking & Tours",
+    description:
+      "Discover Nepal with TrekWithAmrit. Authentic Himalayan trekking adventures and cultural tours guided by passionate local experts.",
+    images: [siteConfig.ogImage],
+  },
+};
 
 export default async function HomePage() {
   const [tours, destinations] = await Promise.all([
@@ -14,8 +51,74 @@ export default async function HomePage() {
     getDestinations(),
   ]);
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description:
+      "Authentic Nepal trekking adventures and cultural tours guided by passionate local Himalayan experts.",
+    inLanguage: "en-US",
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteConfig.url}/tours?search={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "TravelAgency"],
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/images/hero/hero-himalayas-sunburst.jpg`,
+    image: siteConfig.ogImage,
+    description:
+      "Local Nepal trekking specialist offering personalized Himalayan expeditions, Everest Base Camp treks, Annapurna tours, and authentic Nepali hospitality.",
+    telephone: siteConfig.contact.phone,
+    email: siteConfig.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kathmandu",
+      addressRegion: "Bagmati Province",
+      addressCountry: "NP",
+    },
+    founder: {
+      "@type": "Person",
+      name: siteConfig.guide.name,
+      jobTitle: siteConfig.guide.role,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "Nepal",
+    },
+    sameAs: [`https://wa.me/${siteConfig.contact.whatsappFull}`],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.contact.phone,
+      contactType: "customer service",
+      availableLanguage: ["English", "Nepali"],
+    },
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Official WebSite and Organization Structured Data (JSON-LD) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([websiteSchema, organizationSchema]),
+        }}
+      />
+
       {/* 1. Large Himalayan Hero Section */}
       <Hero />
 

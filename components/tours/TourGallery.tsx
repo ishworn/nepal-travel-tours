@@ -18,10 +18,10 @@ export function TourGallery({ images, title }: TourGalleryProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-bold text-stone-900 flex items-center gap-2">
           <Camera className="w-5 h-5 text-emerald-700" />
           <span>Trail Photo Showcase</span>
-        </h3>
+        </h2>
         <span className="text-xs text-stone-500 font-medium">
           {images.length} Photos
         </span>

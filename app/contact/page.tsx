@@ -10,9 +10,36 @@ import { siteConfig } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Trip Planning Inquiry | TrekWithAmrit",
+  title: "Contact & Trip Inquiry",
   description:
-    "Get in touch with local mountain guide Amrit to plan your customized Nepal trek or tour. Inquiries delivered directly to guideamrit2057@gmail.com and WhatsApp +977 9840781708.",
+    "Plan your custom Nepal trek with guide Amrit. Get personalized routes, gear advice, and quick inquiry replies via email or direct WhatsApp.",
+  alternates: {
+    canonical: `${siteConfig.url}/contact`,
+  },
+  openGraph: {
+    title: "Contact & Trip Inquiry | TrekWithAmrit",
+    description:
+      "Plan your custom Nepal trek with guide Amrit. Get personalized routes, gear advice, and quick inquiry replies via email or direct WhatsApp.",
+    url: `${siteConfig.url}/contact`,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Contact TrekWithAmrit Nepal",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Trip Inquiry | TrekWithAmrit",
+    description:
+      "Plan your custom Nepal trek with guide Amrit. Get personalized routes, gear advice, and quick inquiry replies via email or direct WhatsApp.",
+    images: [siteConfig.ogImage],
+  },
 };
 
 export default function ContactPage() {

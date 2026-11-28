@@ -28,9 +28,9 @@ export function Itinerary({ days }: ItineraryProps) {
       {/* Header Actions */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+          <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
             Day-by-Day Itinerary
-          </h3>
+          </h2>
           <p className="text-sm text-stone-500 mt-0.5">
             Total {days.length} days detailed trekking and travel plan
           </p>
@@ -77,9 +77,9 @@ export function Itinerary({ days }: ItineraryProps) {
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
                       Day {item.day}
                     </span>
-                    <h4 className="text-base sm:text-lg font-bold text-stone-900 leading-snug">
+                    <h3 className="text-base sm:text-lg font-bold text-stone-900 leading-snug">
                       {item.title}
-                    </h4>
+                    </h3>
                   </div>
                 </div>
 

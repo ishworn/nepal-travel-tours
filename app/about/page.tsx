@@ -7,9 +7,36 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About Us | TrekWithAmrit",
+  title: "About Us",
   description:
-    "Explore Nepal with a local guide. Learn more about TrekWithAmrit and our commitment to authentic, safe, and personalized Himalayan trekking adventures.",
+    "Meet local guide Amrit and discover TrekWithAmrit. Authentic, personalized, and safe Himalayan trekking expeditions and cultural tours in Nepal.",
+  alternates: {
+    canonical: `${siteConfig.url}/about`,
+  },
+  openGraph: {
+    title: "About Us | TrekWithAmrit",
+    description:
+      "Meet local guide Amrit and discover TrekWithAmrit. Authentic, personalized, and safe Himalayan trekking expeditions and cultural tours in Nepal.",
+    url: `${siteConfig.url}/about`,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: `${siteConfig.url}/images/guide/amrit-clients-abc.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Guide Amrit with clients at Annapurna Base Camp (ABC 4,130m)",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | TrekWithAmrit",
+    description:
+      "Meet local guide Amrit and discover TrekWithAmrit. Authentic, personalized, and safe Himalayan trekking expeditions and cultural tours in Nepal.",
+    images: [`${siteConfig.url}/images/guide/amrit-clients-abc.jpg`],
+  },
 };
 
 const BENEFITS = [

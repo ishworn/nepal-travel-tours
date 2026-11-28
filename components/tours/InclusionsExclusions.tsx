@@ -13,9 +13,9 @@ export function InclusionsExclusions({
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+        <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
           What&apos;s Included &amp; Excluded
-        </h3>
+        </h2>
         <p className="text-sm text-stone-500 mt-0.5">
           Transparent pricing with zero hidden charges
         </p>
@@ -26,9 +26,9 @@ export function InclusionsExclusions({
         <div className="bg-emerald-50/60 rounded-2xl p-5 sm:p-6 border border-emerald-200/80">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-emerald-200/60">
             <CheckCircle2 className="w-5 h-5 text-emerald-700" />
-            <h4 className="text-lg font-bold text-emerald-950">
+            <h3 className="text-lg font-bold text-emerald-950">
               What&apos;s Included
-            </h4>
+            </h3>
           </div>
 
           <ul className="space-y-2.5">
@@ -45,9 +45,9 @@ export function InclusionsExclusions({
         <div className="bg-rose-50/40 rounded-2xl p-5 sm:p-6 border border-rose-200/60">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-rose-200/60">
             <XCircle className="w-5 h-5 text-rose-600" />
-            <h4 className="text-lg font-bold text-rose-950">
+            <h3 className="text-lg font-bold text-rose-950">
               What&apos;s Not Included
-            </h4>
+            </h3>
           </div>
 
           <ul className="space-y-2.5">

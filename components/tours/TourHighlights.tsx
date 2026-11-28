@@ -16,10 +16,10 @@ export function TourHighlights({
     <div className="space-y-6">
       {/* Route Highlights List */}
       <div>
-        <h3 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mb-4 flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-amber-500" />
           <span>Tour Highlights</span>
-        </h3>
+        </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {highlights.map((highlight, idx) => (

@@ -3,11 +3,39 @@ import { Metadata } from "next";
 import { getGalleryItems } from "@/services/tour-service";
 import { GalleryClient } from "./GalleryClient";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Nepal Photo Gallery | TrekWithAmrit",
+  title: "Nepal Photo Gallery",
   description:
-    "Explore stunning photography of Nepal's towering Himalayan peaks, ancient monasteries, trekking trails, diverse wildlife, and cultural festivals.",
+    "Explore photography of Nepal's Himalayan peaks, sacred high-altitude lakes, ancient monasteries, and trekking trails captured with guide Amrit.",
+  alternates: {
+    canonical: `${siteConfig.url}/gallery`,
+  },
+  openGraph: {
+    title: "Nepal Photo Gallery | TrekWithAmrit",
+    description:
+      "Explore photography of Nepal's Himalayan peaks, sacred high-altitude lakes, ancient monasteries, and trekking trails captured with guide Amrit.",
+    url: `${siteConfig.url}/gallery`,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: `${siteConfig.url}/images/tours/mardi-himal-ridge-view.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Nepal Himalayan peaks and trekking trail photography gallery",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nepal Photo Gallery | TrekWithAmrit",
+    description:
+      "Explore photography of Nepal's Himalayan peaks, sacred high-altitude lakes, ancient monasteries, and trekking trails captured with guide Amrit.",
+    images: [`${siteConfig.url}/images/tours/mardi-himal-ridge-view.jpg`],
+  },
 };
 
 export default async function GalleryPage() {
