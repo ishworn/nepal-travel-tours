@@ -81,7 +81,7 @@ export const destinations: Destination[] = [
     tagline: "The Ancient Walled Forbidden Kingdom",
     description:
       "A mystical high-altitude desert sheltered behind the Annapurna and Dhaulagiri ranges, famed for whitewashed palaces, sky caves, and red ochre canyons.",
-    image: "/images/destinations/Upper Mustang.jpg",
+    image: "images/destinations/Uppper Mustang.jpg",
     tourCount: 1,
     popularAttractions: [
       "Walled Kingdom of Lo Manthang",
