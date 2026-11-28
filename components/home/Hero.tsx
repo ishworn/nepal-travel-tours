@@ -17,7 +17,7 @@ export function Hero() {
       {/* Background Image with optimized loading */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/destinations/hERO IMAGE .jpg"
+          src="/images/hero/hero-himalayas-sunburst.jpg"
           alt="Majestic Himalayan snow trail expedition in Nepal with TrekWithAmrit"
           fill
           priority
@@ -47,7 +47,7 @@ export function Hero() {
 
         {/* Subheading */}
         <p className="max-w-3xl mx-auto text-base sm:text-xl md:text-2xl font-normal text-stone-200 leading-relaxed mb-10 drop-shadow">
-          Experience unforgettable trekking adventures and cultural journeys across the beautiful landscapes of Nepal.
+          Welcome to Trekking with Amrit, your gateway to discovering the breathtaking beauty of the Himalayas and the authentic culture of Nepal. 
         </p>
 
         {/* Action Buttons */}
