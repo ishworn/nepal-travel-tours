@@ -19,12 +19,9 @@ export function NepalTours({ tours }: NepalToursProps) {
   const tourPackages = tours.filter((t) => t.category === "tour");
 
   const handleInquireNow = (tourName: string) => {
-    const selectElem = document.getElementById("packagePreference") as HTMLSelectElement | null;
-    if (selectElem) {
-      selectElem.value = tourName;
-      const event = new Event("change", { bubbles: true });
-      selectElem.dispatchEvent(event);
-    }
+    window.dispatchEvent(
+      new CustomEvent("trekwithamrit:select-package", { detail: tourName })
+    );
     const contactElem = document.getElementById("contact");
     if (contactElem) {
       contactElem.scrollIntoView({ behavior: "smooth" });

@@ -1,9 +1,28 @@
 import { NextResponse } from 'next/server';
 import { sendInquiryEmail } from '@/lib/email';
+import { siteConfig } from '@/lib/site-config';
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: 'Invalid request format. Please try submitting the form again.' },
+        { status: 400 }
+      );
+    }
+
     const rawName = body.fullName || body.name;
     const rawEmail = body.email;
     const phone = body.phone;
@@ -39,15 +58,33 @@ export async function POST(req: Request) {
 
     const cleanName = rawName.trim();
     const cleanEmail = rawEmail.trim();
-    const cleanPhone = (phone || '').trim();
-    const cleanCountry = (country || 'Not specified').trim();
-    const cleanPackage = (packagePreference || 'General Nepal Trek / Tour Inquiry').trim();
-    const cleanTravellers = (travellers || '1').toString().trim();
-    const cleanDate = (travelDate || 'Flexible').trim();
-    const cleanMessage = (message || 'No special requirements specified.').trim();
+    const cleanPhone = typeof phone === 'string' ? phone.trim() : '';
+    const cleanCountry = typeof country === 'string' && country.trim() ? country.trim() : 'Not specified';
+    const cleanPackage =
+      typeof packagePreference === 'string' && packagePreference.trim()
+        ? packagePreference.trim()
+        : 'General Nepal Trek / Tour Inquiry';
+    const cleanTravellers = travellers ? String(travellers).trim() : '1';
+    const cleanDate =
+      typeof travelDate === 'string' && travelDate.trim() ? travelDate.trim() : 'Flexible';
+    const cleanMessage =
+      typeof message === 'string' && message.trim()
+        ? message.trim()
+        : 'No special requirements specified.';
 
+    const recipientEmail = (process.env.INQUIRY_TO_EMAIL || siteConfig.contact.email).trim();
     const timestamp = new Date().toISOString();
     const inquiryId = 'TWA-' + Date.now().toString(36).toUpperCase();
+
+    const safeName = escapeHtml(cleanName);
+    const safeEmail = escapeHtml(cleanEmail);
+    const safePhone = escapeHtml(cleanPhone);
+    const safePhoneDigits = cleanPhone.replace(/[^0-9]/g, '');
+    const safeCountry = escapeHtml(cleanCountry);
+    const safePackage = escapeHtml(cleanPackage);
+    const safeTravellers = escapeHtml(cleanTravellers);
+    const safeDate = escapeHtml(cleanDate);
+    const safeMessageHtml = escapeHtml(cleanMessage).split(/\r?\n/).join('<br/>');
 
     // 3. Formatted HTML Email
     const html = `
@@ -73,57 +110,69 @@ export async function POST(req: Request) {
       <body>
         <div class="container">
           <div class="header">
-            <h1>🏔️ TrekWithAmrit – New Trip Inquiry</h1>
+            <h1>TrekWithAmrit – New Trip Inquiry</h1>
             <p>A traveler has requested information about exploring Nepal</p>
           </div>
           <div class="body">
             <div class="badge">Inquiry ID: ${inquiryId}</div>
             <table class="table">
-              <tr><th>Full Name</th><td><strong>${cleanName}</strong></td></tr>
-              <tr><th>Email Address</th><td><a href="mailto:${cleanEmail}">${cleanEmail}</a></td></tr>
-              <tr><th>WhatsApp / Phone</th><td>${cleanPhone ? '<a href="https://wa.me/' + cleanPhone.replace(/[^0-9]/g, '') + '">' + cleanPhone + '</a>' : 'Not provided'}</td></tr>
-              <tr><th>Country of Residence</th><td>${cleanCountry}</td></tr>
-              <tr><th>Selected Package</th><td><strong>${cleanPackage}</strong></td></tr>
-              <tr><th>Number of Travellers</th><td>${cleanTravellers}</td></tr>
-              <tr><th>Preferred Travel Date</th><td>${cleanDate}</td></tr>
+              <tr><th>Full Name</th><td><strong>${safeName}</strong></td></tr>
+              <tr><th>Email Address</th><td><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+              <tr><th>WhatsApp / Phone</th><td>${safePhone ? `<a href="https://wa.me/${safePhoneDigits}">${safePhone}</a>` : 'Not provided'}</td></tr>
+              <tr><th>Country of Residence</th><td>${safeCountry}</td></tr>
+              <tr><th>Selected Package</th><td><strong>${safePackage}</strong></td></tr>
+              <tr><th>Number of Travellers</th><td>${safeTravellers}</td></tr>
+              <tr><th>Preferred Travel Date</th><td>${safeDate}</td></tr>
             </table>
 
             <h3>Personal Message / Special Requirements:</h3>
-            <div class="message-box">${cleanMessage.split('\n').join('<br/>')}</div>
+            <div class="message-box">${safeMessageHtml}</div>
           </div>
           <div class="footer">
-            TrekWithAmrit • Official Inquiry Delivery to guideamrit2057@gmail.com • Received: ${timestamp}
+            TrekWithAmrit • Official Inquiry Delivery to ${escapeHtml(recipientEmail)} • Received: ${timestamp}
           </div>
         </div>
       </body>
       </html>
     `;
 
-    const text = `
-New TrekWithAmrit Inquiry (${inquiryId})
-========================================
-Full Name: ${cleanName}
-Email: ${cleanEmail}
-WhatsApp/Phone: ${cleanPhone || 'Not provided'}
-Country: ${cleanCountry}
-Selected Package: ${cleanPackage}
-Number of Travellers: ${cleanTravellers}
-Preferred Travel Date: ${cleanDate}
+    const text = [
+      `New TrekWithAmrit Inquiry (${inquiryId})`,
+      '========================================',
+      `Full Name: ${cleanName}`,
+      `Email: ${cleanEmail}`,
+      `WhatsApp/Phone: ${cleanPhone || 'Not provided'}`,
+      `Country: ${cleanCountry}`,
+      `Selected Package: ${cleanPackage}`,
+      `Number of Travellers: ${cleanTravellers}`,
+      `Preferred Travel Date: ${cleanDate}`,
+      '',
+      'Message / Requirements:',
+      cleanMessage,
+      '',
+      `Timestamp: ${timestamp}`,
+    ].join('\n');
 
-Message / Requirements:
-${cleanMessage}
-
-Timestamp: ${timestamp}
-    `.trim();
-
-    // 4. Send email to guideamrit2057@gmail.com
-    await sendInquiryEmail({
-      to: 'guideamrit2057@gmail.com',
+    // 4. Send email to recipientEmail and verify delivery
+    const emailResult = await sendInquiryEmail({
+      to: recipientEmail,
+      fromName: `${cleanName} via TrekWithAmrit`,
       replyTo: cleanEmail,
       subject: `[TrekWithAmrit Inquiry] ${cleanPackage} – from ${cleanName}`,
       html,
       text,
     });
+
+    if (!emailResult.success) {
+      console.error('[Inquiry Email Delivery Failed]', emailResult.error || emailResult.message);
+      return NextResponse.json(
+        {
+          error:
+            'We could not deliver your email right now. Please try again shortly or reach out directly via WhatsApp.',
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
@@ -134,7 +183,10 @@ Timestamp: ${timestamp}
     const errMsg = error instanceof Error ? error.message : 'An unexpected error occurred.';
     console.error('[Inquiry API Error]', errMsg);
     return NextResponse.json(
-      { error: 'An unexpected error occurred while processing your inquiry. Please try again or reach out directly via WhatsApp.' },
+      {
+        error:
+          'An unexpected error occurred while processing your inquiry. Please try again or reach out directly via WhatsApp.',
+      },
       { status: 500 }
     );
   }

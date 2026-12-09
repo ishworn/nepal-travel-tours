@@ -19,15 +19,10 @@ export function FeaturedTrekking({ tours }: FeaturedTrekkingProps) {
   const trekkingPackages = tours.filter((t) => t.category === "trekking");
 
   const handleInquireNow = (packageName: string) => {
-    // 1. Set the select value in the form
-    const selectElem = document.getElementById("packagePreference") as HTMLSelectElement | null;
-    if (selectElem) {
-      selectElem.value = packageName;
-      // Trigger change event for react
-      const event = new Event("change", { bubbles: true });
-      selectElem.dispatchEvent(event);
-    }
-    // 2. Scroll smoothly to inquiry section
+    window.dispatchEvent(
+      new CustomEvent("trekwithamrit:select-package", { detail: packageName })
+    );
+    // Scroll smoothly to inquiry section
     const contactElem = document.getElementById("contact");
     if (contactElem) {
       contactElem.scrollIntoView({ behavior: "smooth" });

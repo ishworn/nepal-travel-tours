@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Send, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { tours } from "@/data/tours";
+import { siteConfig } from "@/lib/site-config";
 import { submitContactInquiry } from "@/services/tour-service";
 
 export function ContactForm() {
@@ -55,6 +56,11 @@ export function ContactForm() {
       const response = await submitContactInquiry(formData);
       if (response.success) {
         setIsSuccess(true);
+      } else {
+        setErrorMessage(
+          response.message ||
+            "Something went wrong while submitting your inquiry. Please try again or chat via WhatsApp."
+        );
       }
     } catch {
       setErrorMessage("Something went wrong while submitting your inquiry. Please try again or chat via WhatsApp.");
@@ -92,7 +98,7 @@ export function ContactForm() {
         </h3>
 
         <p className="text-stone-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-          Thank you for reaching out. Lead guide <strong>Ishwor Nepal</strong> will review your travel details and send you a customized itinerary, price quote, and packing checklist within 24 hours.
+          Thank you for reaching out. Lead guide <strong>{siteConfig.guide.name}</strong> will review your travel details and send you a customized itinerary, price quote, and packing checklist within 24 hours.
         </p>
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">

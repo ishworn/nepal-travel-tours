@@ -1,30 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Mail, MessageCircle, MapPin, Send, CheckCircle2, AlertCircle, Loader2, Sparkles, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { tours } from "@/data/tours";
 
 const ALL_PACKAGES = [
   "General Nepal Trekking / Tour Inquiry",
-  // 8 Trekking Packages
-  "Everest Base Camp Trek – 14 Days",
-  "Annapurna Base Camp Trek – 10–14 Days",
-  "Mardi Himal Trek – 5–7 Days",
-  "Langtang Valley Trek – 7–10 Days",
-  "Manaslu Circuit Trek – 14–18 Days",
-  "Ghorepani Poon Hill Trek – 4–5 Days",
-  "Gokyo Lakes Trek – 12–14 Days",
-  "Upper Mustang Trek – 10–14 Days",
-  "Tilicho Lake Trek – 9 Days",
-  "Rara Lake Trek – 6 Days",
-  // 6 Tour Packages
-  "Kathmandu Valley Cultural Tour",
-  "Kathmandu – Pokhara Tour",
-  "Pokhara Sightseeing Tour",
-  "Chitwan Jungle Safari",
-  "Lumbini Buddhist Heritage Tour",
-  "Nepal Cultural and Heritage Tour",
-  // Custom
+  ...tours.map((t) => t.title),
   "Custom Tailored Nepal Itinerary",
 ];
 
@@ -35,10 +18,21 @@ export function InquirySection() {
     phone: "",
     country: "",
     packagePreference: "General Nepal Trekking / Tour Inquiry",
-    travellers: "2 Travellers",
+    travellers: "2 Travellers (Couple / Friends)",
     travelDate: "",
     message: "",
   });
+
+  useEffect(() => {
+    const handleSelectPackage = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (customEvent.detail) {
+        setFormData((prev) => ({ ...prev, packagePreference: customEvent.detail }));
+      }
+    };
+    window.addEventListener("trekwithamrit:select-package", handleSelectPackage);
+    return () => window.removeEventListener("trekwithamrit:select-package", handleSelectPackage);
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -105,7 +99,7 @@ export function InquirySection() {
         phone: "",
         country: "",
         packagePreference: "General Nepal Trekking / Tour Inquiry",
-        travellers: "2 Travellers",
+        travellers: "2 Travellers (Couple / Friends)",
         travelDate: "",
         message: "",
       });

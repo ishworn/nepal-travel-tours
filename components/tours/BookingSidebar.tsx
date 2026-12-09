@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  AlertCircle,
   CheckCircle,
   MessageSquare,
   Sparkles,
@@ -28,19 +29,39 @@ export function BookingSidebar({ tour }: BookingSidebarProps) {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
 
     try {
-      await submitContactInquiry({
+      const result = await submitContactInquiry({
         ...formData,
         tourInterestedIn: tour.title,
       });
-      setIsSuccess(true);
+      if (result.success) {
+        setIsSuccess(true);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          preferredDate: "",
+          travelersCount: 2,
+          message: "",
+        });
+      } else {
+        setErrorMessage(
+          result.message ||
+            "Unable to send your inquiry right now. Please try again or chat with us on WhatsApp."
+        );
+      }
     } catch (err) {
       console.error(err);
+      setErrorMessage(
+        "Unable to send your inquiry right now. Please try again or chat with us on WhatsApp."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -162,6 +183,25 @@ export function BookingSidebar({ tour }: BookingSidebarProps) {
             <p className="text-xs text-stone-500">
               Fill in your details below and we will customize this itinerary to your schedule, fitness, and travel preferences.
             </p>
+
+            {errorMessage && (
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <div>
+                  <p>{errorMessage}</p>
+                  <a
+                    href={`https://wa.me/${siteConfig.contact.whatsappFull}?text=${encodeURIComponent(
+                      `Hello TrekWithAmrit! I am interested in the ${tour.title}.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-1 font-bold text-emerald-700 underline"
+                  >
+                    Chat directly on WhatsApp instead →
+                  </a>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
