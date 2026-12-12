@@ -133,6 +133,16 @@ function encodeMimeHeaderValue(value: string): string {
   return `=?UTF-8?B?${b64}?=`;
 }
 
+function encodeDisplayName(name: string): string {
+  const clean = stripHeaderBreaks(name);
+  // RFC 5322 specials or non-ASCII characters are safest as RFC 2047 UTF-8 Base64
+  if (/^[A-Za-z0-9 !#$%&'*+\-/=?^_`{|}~]*$/.test(clean)) {
+    return clean;
+  }
+  const b64 = Buffer.from(clean, 'utf8').toString('base64');
+  return `=?UTF-8?B?${b64}?=`;
+}
+
 function wrapBase64(input: string): string {
   const b64 = Buffer.from(input, 'utf8').toString('base64');
   const chunks: string[] = [];
@@ -159,7 +169,7 @@ function buildMimeMessage(opts: {
   const headers = [
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: ${messageId}`,
-    `From: ${encodeMimeHeaderValue(opts.fromName)} <${stripHeaderBreaks(opts.from)}>`,
+    `From: ${encodeDisplayName(opts.fromName)} <${stripHeaderBreaks(opts.from)}>`,
     `To: <${stripHeaderBreaks(opts.to)}>`,
     opts.replyTo ? `Reply-To: <${stripHeaderBreaks(opts.replyTo)}>` : '',
     `Subject: ${encodeMimeHeaderValue(opts.subject)}`,
@@ -315,6 +325,11 @@ class SmtpChannel {
     this.attachListeners(tlsSocket);
   }
 
+  abort(err: Error) {
+    this.handleError(err);
+    this.destroy();
+  }
+
   destroy() {
     this.detachListeners(this.socket);
     this.socket.destroy();
@@ -360,7 +375,7 @@ async function sendViaSmtp(opts: {
 
   const channel = new SmtpChannel(socket);
   const opTimeout = setTimeout(() => {
-    channel.destroy();
+    channel.abort(new Error(`SMTP operation timed out after 20000ms (${opts.host}:${opts.port})`));
   }, 20000);
 
   try {

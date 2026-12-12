@@ -41,9 +41,9 @@ export function WhyChooseUs() {
             Why Travel With <span className="text-emerald-800">TrekWithAmrit</span>?
           </h2>
           <p className="mt-4 text-base sm:text-lg text-stone-600">
-           Travel with Trek with Amrit for more than just travel and trekking—experience Nepal like a local friend! I offer beautiful mountain adventures, local culture, authentic experiences, and unforgettable memories. I'm not just your trekking guide; I'm also your travel companion, storyteller, photographer, and entertainment partner. I love making people laugh, sharing stories, enjoying music, and keeping the journey fun and lively.
+           Travel with Trek with Amrit for more than just travel and trekking—experience Nepal like a local friend! I offer beautiful mountain adventures, local culture, authentic experiences, and unforgettable memories. I&apos;m not just your trekking guide; I&apos;m also your travel companion, storyteller, photographer, and entertainment partner. I love making people laugh, sharing stories, enjoying music, and keeping the journey fun and lively.
 
-With me, every step brings a new adventure, every day brings a smile, and every journey becomes a beautiful memory. Let's explore Nepal together! 🇳🇵❤️
+With me, every step brings a new adventure, every day brings a smile, and every journey becomes a beautiful memory. Let&apos;s explore Nepal together! 🇳🇵❤️
 
 Come as a guest, leave as a friend, and return with unforgettable memories.
 
@@ -53,7 +53,7 @@ Your Journey, My Responsibility.
 
 Your Adventure, My Passion!
 
-I believe trekking is not just about reaching the destination; it's about enjoying every step, meeting new people, sharing smiles, and creating stories worth telling.
+I believe trekking is not just about reaching the destination; it&apos;s about enjoying every step, meeting new people, sharing smiles, and creating stories worth telling.
           </p>
         </div>
 

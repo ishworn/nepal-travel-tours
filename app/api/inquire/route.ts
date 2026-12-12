@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { sendInquiryEmail } from '@/lib/email';
 import { siteConfig } from '@/lib/site-config';
 
+export const runtime = 'nodejs';
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -164,13 +166,17 @@ export async function POST(req: Request) {
     });
 
     if (!emailResult.success) {
-      console.error('[Inquiry Email Delivery Failed]', emailResult.error || emailResult.message);
+      console.error('[Inquiry Email Delivery Failed]', {
+        inquiryId,
+        recipient: recipientEmail,
+        error: emailResult.error || emailResult.message,
+      });
       return NextResponse.json(
         {
           error:
             'We could not deliver your email right now. Please try again shortly or reach out directly via WhatsApp.',
         },
-        { status: 502 }
+        { status: 500 }
       );
     }
 
