@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Mail, MessageCircle, MapPin, Send, CheckCircle2, AlertCircle, Loader2, Sparkles, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { tours } from "@/data/tours";
+import { CountryCombobox } from "@/components/ui/CountryCombobox";
+import { TravelDatePicker } from "@/components/ui/TravelDatePicker";
 
 const ALL_PACKAGES = [
   "General Nepal Trekking / Tour Inquiry",
@@ -80,7 +82,15 @@ export function InquirySection() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          country: formData.country.trim(),
+          travelDate: formData.travelDate.trim(),
+          message: formData.message.trim(),
+        }),
       });
 
       const result = await response.json();
@@ -334,16 +344,21 @@ export function InquirySection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
+                    <label
+                      htmlFor="inquiry-country"
+                      className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5"
+                    >
                       Your Country
                     </label>
-                    <input
-                      type="text"
+                    <CountryCombobox
+                      id="inquiry-country"
                       name="country"
                       value={formData.country}
-                      onChange={handleChange}
-                      placeholder="e.g. United Kingdom, USA, Australia"
-                      className="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all"
+                      onChange={(val) => {
+                        setFormData((prev) => ({ ...prev, country: val }));
+                        if (errorMessage) setErrorMessage(null);
+                      }}
+                      placeholder="Type to search country (e.g. Nepal, USA, UK)..."
                     />
                   </div>
                 </div>
@@ -389,16 +404,21 @@ export function InquirySection() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">
-                      Preferred Travel Date / Month
+                    <label
+                      htmlFor="inquiry-travel-date"
+                      className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5"
+                    >
+                      Preferred Travel Dates / Month
                     </label>
-                    <input
-                      type="text"
+                    <TravelDatePicker
+                      id="inquiry-travel-date"
                       name="travelDate"
                       value={formData.travelDate}
-                      onChange={handleChange}
-                      placeholder="e.g. October 2026 or Spring 2027"
-                      className="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all"
+                      onChange={(val) => {
+                        setFormData((prev) => ({ ...prev, travelDate: val }));
+                        if (errorMessage) setErrorMessage(null);
+                      }}
+                      placeholder="Select travel date or date range..."
                     />
                   </div>
                 </div>

@@ -176,10 +176,9 @@ export const tours: Tour[] = [
     bestSeason: ["March - May (Spring)", "September - November (Autumn)"],
     featured: true,
     category: "trekking",
-    heroImage: "images/destinations/annapurna circuit thorongla pass.jpg",
+    heroImage: "/images/destinations/annapurna circuit thorongla pass.jpg",
     gallery: [
-      "images/destinations/annapurna circuit thorongla pass.jpg",
-    
+      "/images/destinations/annapurna circuit thorongla pass.jpg",
     ],
     shortDescription:
       "Circle the Annapurna massif from lush subtropical river valleys to high Tibetan plateaus, conquering the legendary Thorong La Pass at 5,416m and Poon Hill.",
@@ -257,10 +256,9 @@ export const tours: Tour[] = [
     bestSeason: ["March - May (Spring)", "September - November (Autumn)"],
     featured: false,
     category: "trekking",
-    heroImage: "images/destinations/Tsho rolpa.jpg",
+    heroImage: "/images/destinations/Tsho rolpa.jpg",
     gallery: [
-      "images/destinations/Tsho rolpa.jpg",
-    
+      "/images/destinations/Tsho rolpa.jpg",
     ],
     shortDescription:
       "Venture into the remote Rolwaling Valley beneath sacred Mount Gaurishankar to reach Tsho Rolpa, one of Nepal's largest and most dramatic glacial lakes at 4,580m.",
@@ -330,9 +328,9 @@ export const tours: Tour[] = [
     bestSeason: ["April - May (Spring)", "October - November (Autumn)"],
     featured: true,
     category: "trekking",
-    heroImage: "images/destinations/Kanchunjungha.jpg",
+    heroImage: "/images/destinations/Kanchunjungha.jpg",
     gallery: [
-      "images/destinations/Kanchunjungha.jpg",
+      "/images/destinations/Kanchunjungha.jpg",
     ],
     shortDescription:
       "Journey deep into far-eastern Nepal to reach both the North (Pangpema) and South (Oktang) Base Camps of Mount Kanchenjunga (8,586m) via high mountain passes.",
@@ -412,10 +410,9 @@ export const tours: Tour[] = [
     bestSeason: ["March - May (Spring)", "September - November (Autumn)"],
     featured: false,
     category: "trekking",
-    heroImage: "images/destinations/jugal base camp.jpg",
+    heroImage: "/images/destinations/jugal base camp.jpg",
     gallery: [
-      "images/destinations/jugal base camp.jpg",
-      
+      "/images/destinations/jugal base camp.jpg",
     ],
     shortDescription:
       "Explore a newly opened wilderness trail just northeast of Kathmandu, ascending through sacred Beyul valleys and rhododendron forests to Jugal Himal Base Camp (4,700m).",
@@ -834,10 +831,9 @@ export const tours: Tour[] = [
     bestSeason: ["April - November (Ideal during monsoon months)"],
     featured: true,
     category: "trekking",
-    heroImage: "images/destinations/Uppper Mustang.jpg",
+    heroImage: "/images/destinations/Uppper Mustang.jpg",
     gallery: [
-      "images/destinations/Uppper Mustang.jpg",
-      
+      "/images/destinations/Uppper Mustang.jpg",
     ],
     shortDescription:
       "Journey into the mystical walled medieval capital of Lo Manthang, exploring ancient cliff sky-caves, red ochre canyons, and centuries of preserved Tibetan culture.",

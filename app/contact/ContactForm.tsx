@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Send, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CountryCombobox } from "@/components/ui/CountryCombobox";
+import { TravelDatePicker } from "@/components/ui/TravelDatePicker";
 import { tours } from "@/data/tours";
 import { siteConfig } from "@/lib/site-config";
 import { submitContactInquiry } from "@/services/tour-service";
@@ -27,6 +29,7 @@ export function ContactForm() {
       name: "",
       email: "",
       phone: "",
+      country: "",
       tourInterestedIn: initialTour,
       preferredDate: "",
       travelersCount: 2,
@@ -68,7 +71,15 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await submitContactInquiry(formData);
+      const response = await submitContactInquiry({
+        ...formData,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        country: formData.country.trim(),
+        preferredDate: formData.preferredDate.trim(),
+        message: formData.message.trim(),
+      });
       if (response.success) {
         setIsSuccess(true);
       } else {
@@ -90,6 +101,7 @@ export function ContactForm() {
       name: "",
       email: "",
       phone: "",
+      country: "",
       tourInterestedIn: "",
       preferredDate: "",
       travelersCount: 2,
@@ -199,26 +211,31 @@ export function ContactForm() {
             />
           </div>
 
-          {/* Number of Travelers */}
+          {/* Your Country */}
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-              Number of Travelers
+            <label
+              htmlFor="contact-country"
+              className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
+            >
+              Your Country
             </label>
-            <input
-              type="number"
-              name="travelersCount"
-              min="1"
-              max="30"
-              value={formData.travelersCount}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:outline-none focus:border-emerald-700 focus:bg-white transition-colors"
+            <CountryCombobox
+              id="contact-country"
+              name="country"
+              value={formData.country}
+              onChange={(val) => {
+                setFormData((prev) => ({ ...prev, country: val }));
+                if (errorMessage) setErrorMessage("");
+              }}
+              placeholder="Type to search country..."
+              inputClassName="w-full pl-10 pr-16 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-emerald-700 focus:bg-white transition-colors"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {/* Tour of Interest */}
-          <div>
+          <div className="sm:col-span-2">
             <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
               Tour Interested In
             </label>
@@ -240,20 +257,42 @@ export function ContactForm() {
             </select>
           </div>
 
-          {/* Preferred Date */}
+          {/* Number of Travelers */}
           <div>
             <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
-              Estimated Travel Dates / Season
+              Number of Travelers
             </label>
             <input
-              type="text"
-              name="preferredDate"
-              placeholder="e.g. October 2026 or Spring 2027"
-              value={formData.preferredDate}
+              type="number"
+              name="travelersCount"
+              min="1"
+              max="30"
+              value={formData.travelersCount}
               onChange={handleChange}
               className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:outline-none focus:border-emerald-700 focus:bg-white transition-colors"
             />
           </div>
+        </div>
+
+        {/* Preferred Date */}
+        <div>
+          <label
+            htmlFor="contact-travel-date"
+            className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
+          >
+            Preferred Travel Dates / Month
+          </label>
+          <TravelDatePicker
+            id="contact-travel-date"
+            name="preferredDate"
+            value={formData.preferredDate}
+            onChange={(val) => {
+              setFormData((prev) => ({ ...prev, preferredDate: val }));
+              if (errorMessage) setErrorMessage("");
+            }}
+            placeholder="Select travel date or date range..."
+            inputClassName="w-full pl-10 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-emerald-700 focus:bg-white transition-colors cursor-pointer"
+          />
         </div>
 
         {/* Message */}
